@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { DemoBanner } from "@/components/layout/demo-banner";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SITE } from "@/lib/site";
+import { cn } from "@/lib/utils";
+import "./globals.css";
+
+const body = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
+
+export const metadata: Metadata = {
+  title: { default: SITE.name, template: `%s | ${SITE.name}` },
+  description: SITE.description,
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en-ZA" className={cn("font-sans", body.variable, display.variable)}>
+      <body className="flex min-h-dvh flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:bg-card focus:p-3"
+        >
+          Skip to content
+        </a>
+        <DemoBanner />
+        <SiteHeader />
+        <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
+          {children}
+        </main>
+        <SiteFooter />
+      </body>
+    </html>
+  );
+}
