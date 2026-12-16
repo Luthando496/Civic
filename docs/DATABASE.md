@@ -1,11 +1,8 @@
 # Database
 
 Supabase PostgreSQL with PostGIS. Everything is defined in
-`supabase/migrations/` (apply with `npm run db:push`). Status: **the schema is in
-the hosted project**, but its migration history is not recorded yet, so
-`db:push` fails with "already exists". Fix once with
-`npx supabase migration repair --remote --status applied 20261207100000 20261207100100 20261207100200`.
-The rules have not yet been exercised by `db:seed` or `db:verify`.
+`supabase/migrations/` (apply with `npm run db:push`). Status: **applied** to the
+hosted project. `db:seed` and `db:verify` (19 checks) passed on 2026-12-16.
 
 | File | Contains |
 |---|---|

@@ -1,13 +1,55 @@
 # CivicPulse
 
-A community platform for reporting and tracking infrastructure and service
-delivery problems, initially for South African communities.
+Residents record problems in their area (water leaks, power outages, potholes,
+dumping, broken streetlights), neighbours confirm them, and everyone can follow
+what happens next. Built initially for South African communities.
 
-CivicPulse is independent. It is not affiliated with any municipality or
-government department.
+> CivicPulse is an independent community platform. It is not affiliated with any
+> municipality or government department. Confirmations are community evidence,
+> not official verification.
 
-**Current state: Phase 2.** The interface runs on invented demo data. There is
-no database, login, reporting form or map yet.
+## Why
+
+People report service problems and rarely learn what happened to the report.
+CivicPulse keeps a public record: each report has a reference code, a location,
+a status and a timeline of every change.
+
+## How a report moves
+
+1. A resident submits a title, category, description and map location.
+2. It is public straight away. Photos wait for moderator review.
+3. Other residents confirm it, once each and never their own. Three
+   confirmations (the default) mark it **Community confirmed**.
+4. The status then moves through acknowledged, in progress and resolved, or
+   the report is rejected. A resolved report can be reopened within 30 days.
+
+## Who can do what
+
+| Role | Can |
+|---|---|
+| Visitor | Read public reports |
+| Resident | Submit reports, confirm others' reports, track their own |
+| Moderator | Review reports and photos, change statuses |
+| Administrator | Manage users, roles and settings |
+
+## What works today
+
+The project is built in phases, and this is an early one.
+
+| Area | State |
+|---|---|
+| Home page, report list, report detail | Built, but still showing invented demo data |
+| Database, security rules, seed data | Set up in Supabase, not yet connected to the pages |
+| Register, log in, password reset | Not built |
+| Report form and photo upload | Not built |
+| Map | Placeholder |
+| Resident, moderator and admin dashboards, analytics | Not built |
+
+## Built with
+
+Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Supabase (Postgres,
+PostGIS, Auth, Storage) and Vitest. MapLibre, Recharts and Playwright are
+planned.
 
 ## Run it
 
@@ -16,7 +58,29 @@ Requires Node 26.
     npm install
     npm run dev
 
-Then open http://localhost:3000. No environment variables are needed yet.
+Open http://localhost:3000. The pages run on demo data, so no environment
+variables are needed yet.
+
+The styling needs Chrome or Edge 111+, Safari 16.4+ or Firefox 128+.
+
+## Set up the database
+
+Needed only if you use your own Supabase project.
+
+1. Copy `.env.example` to `.env.local` and fill it in. Never commit that file.
+2. Sign in and link the project:
+
+        npx supabase login
+        npx supabase link --project-ref <your-project-ref>
+
+3. Create the tables, then add demo data and test the security rules:
+
+        npm run db:push
+        npm run db:seed -- --confirm-dev
+        npm run db:verify -- --confirm-dev
+
+The seed creates test accounts and invented reports. Use it on a development
+project only. It stops if the project already has reports.
 
 ## Commands
 
@@ -27,10 +91,26 @@ Then open http://localhost:3000. No environment variables are needed yet.
 | `npm run build` | Production build |
 | `npm run db:push` | Apply migrations to the linked Supabase project |
 | `npm run db:types` | Regenerate database types |
-| `npm run db:seed -- --confirm-dev` | Demo accounts and reports (dev only) |
-| `npm run db:verify -- --confirm-dev` | Try forbidden actions; all must fail |
+| `npm run db:seed -- --confirm-dev` | Demo accounts and reports |
+| `npm run db:verify -- --confirm-dev` | Try forbidden actions; all must be refused |
 
-## Documentation
+## Where things live
+
+| Folder | Holds |
+|---|---|
+| `src/app/` | Routes only |
+| `src/features/` | One folder per feature: screens, data access, rules |
+| `src/components/`, `src/lib/` | Shared pieces |
+| `supabase/migrations/` | Tables, functions and security policies |
+| `scripts/` | Seed, security check and admin setup |
+
+## Security in one paragraph
+
+The browser can call the database directly with the public key, so the database
+enforces the rules itself with grants and row-level security. The app's checks
+only give friendlier messages. Public pages never expose who wrote a report.
+
+## More
 
 - [Product brief](docs/PRODUCT_BRIEF.md)
 - [Architecture](docs/ARCHITECTURE.md)

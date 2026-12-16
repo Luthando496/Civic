@@ -1,6 +1,7 @@
 /** Site-wide text and navigation. Edit links here, not in the header. */
 export const SITE = {
   name: "CivicPulse",
+  tagline: "A community service-issue register · Not a government or municipal website",
   description:
     "Report and track community infrastructure and service delivery problems.",
   disclaimer:

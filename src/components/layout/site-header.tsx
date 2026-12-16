@@ -6,7 +6,10 @@ import { MainNav } from "./main-nav";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b bg-card/90 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b bg-card/95 backdrop-blur">
+      <p className="bg-ink px-4 py-1.5 text-center text-xs text-ink-foreground">
+        {SITE.tagline}
+      </p>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="grid size-9 place-items-center rounded-xl bg-ink text-cta">
@@ -35,6 +38,11 @@ export function SiteHeader() {
             </Link>
           </Button>
         </div>
+      </div>
+      <div aria-hidden className="flex h-1">
+        <span className="flex-[3] bg-primary" />
+        <span className="flex-1 bg-cta" />
+        <span className="flex-1 bg-emerald-600" />
       </div>
     </header>
   );

@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, ListChecks, Plus, Users, Camera } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  PhotoCredits,
+  PhotoMosaic,
+} from "@/features/home/components/photo-mosaic";
 import { CategoryIcon } from "@/features/reports/components/category-icon";
 import { ReportCard } from "@/features/reports/components/report-card";
 import { getCategories, getRecentReports } from "@/features/reports/queries";
@@ -22,7 +26,7 @@ export default async function HomePage() {
       <section className="grid items-center gap-10 py-4 lg:grid-cols-[1.1fr_1fr]">
         <div className="grid gap-6">
           <p className="w-fit rounded-full bg-accent px-3.5 py-1 text-sm font-semibold text-accent-foreground">
-            Independent · community-powered
+            Community service-issue register
           </p>
           <h1 className="text-5xl font-extrabold leading-[1.02] sm:text-6xl">
             See it. Report it.{" "}
@@ -50,22 +54,29 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <div className="rounded-[2rem] border bg-card p-5 shadow-sm">
-          <h2 className="mb-4 text-lg font-bold">What&rsquo;s broken?</h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {categories.map((category) => (
-              <li key={category.slug} className="min-w-0 sm:last:odd:col-span-2">
-                <Link
-                  href={`/reports?category=${category.slug}`}
-                  className="flex min-w-0 items-center gap-3 rounded-2xl border bg-background p-3 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
-                >
-                  <CategoryIcon slug={category.slug} className="size-10" />
-                  {category.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className="grid gap-2">
+          <PhotoMosaic />
+          <PhotoCredits />
         </div>
+      </section>
+
+      <section aria-labelledby="categories" className="grid gap-5">
+        <h2 id="categories" className="text-3xl font-extrabold">
+          What can you report?
+        </h2>
+        <ul className="flex flex-wrap gap-3">
+          {categories.map((category) => (
+            <li key={category.slug} className="min-w-0 flex-1 basis-56">
+              <Link
+                href={`/reports?category=${category.slug}`}
+                className="flex h-full items-center gap-3 rounded-xl border border-l-4 border-l-primary bg-card p-3 text-sm font-semibold transition-shadow hover:shadow-md"
+              >
+                <CategoryIcon slug={category.slug} className="size-10" />
+                {category.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="recent" className="grid gap-5">
