@@ -11,7 +11,7 @@ export default function PrivacyPage() {
         real people use CivicPulse.
       </p>
       <p>
-        This demo version has no accounts and stores nothing you enter. Search
+        This test version has no accounts and stores nothing you enter. Search
         terms appear in the page address, so your browser history and the hosting
         server may record them.
       </p>

@@ -38,8 +38,8 @@ The project is built in phases, and this is an early one.
 
 | Area | State |
 |---|---|
-| Home page, report list, report detail | Built, but still showing invented demo data |
-| Database, security rules, seed data | Set up in Supabase, not yet connected to the pages |
+| Home page, report list, report detail | Built, reading from Supabase |
+| Database, security rules, seed data | Done |
 | Register, log in, password reset | Not built |
 | Report form and photo upload | Not built |
 | Map | Placeholder |
@@ -53,13 +53,14 @@ planned.
 
 ## Run it
 
-Requires Node 26.
+Requires Node 26 and a Supabase project (see below). Set the URL and
+publishable key in `.env.local`, then:
 
     npm install
     npm run dev
 
-Open http://localhost:3000. The pages run on demo data, so no environment
-variables are needed yet.
+Open http://localhost:3000. A hosted deployment needs the same two
+`NEXT_PUBLIC_SUPABASE_*` variables.
 
 The styling needs Chrome or Edge 111+, Safari 16.4+ or Firefox 128+.
 

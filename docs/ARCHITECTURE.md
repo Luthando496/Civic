@@ -1,7 +1,7 @@
 # Architecture
 
-Next.js 16 (App Router), TypeScript, Tailwind CSS 4, shadcn/ui. Supabase is
-planned and not yet connected.
+Next.js 16 (App Router), TypeScript, Tailwind CSS 4, shadcn/ui and Supabase.
+Public pages read from Supabase; accounts are not built yet.
 
 ## Layers
 | Layer | Responsibility |
@@ -17,11 +17,12 @@ Dependencies point downwards: `app` -> `features` -> `components` and `lib`.
       -> app/(public)/reports/(list)/page.tsx
       -> parseReportFilters()   features/reports/filters.ts
       -> listReports()          features/reports/queries.ts
-      -> demo-data.ts           (replaced by Supabase in Phase 3)
+      -> Supabase               the public_reports view, filtered and paged
       -> ReportCard             rendered on the server to HTML
 
-Pages never import `demo-data.ts`; ESLint blocks it. That keeps the switch to
-Supabase inside `queries.ts`.
+Pages and components never create a Supabase client; ESLint blocks it. Rows are
+shaped for the UI in `features/reports/mappers.ts`. `queries.ts` calls
+`connection()`, so these pages render per request and builds need no database.
 
 ## Server and Client Components
 Everything is a Server Component except where the browser is needed:

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
-import { DemoBanner } from "@/components/layout/demo-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { TestDataBanner } from "@/components/layout/test-data-banner";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import "./globals.css";
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <DemoBanner />
+        <TestDataBanner />
         <SiteHeader />
         <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
           {children}

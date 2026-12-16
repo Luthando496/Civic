@@ -82,7 +82,7 @@ export default async function HomePage() {
       <section aria-labelledby="recent" className="grid gap-5">
         <div className="flex items-end justify-between gap-4">
           <h2 id="recent" className="text-3xl font-extrabold">
-            Latest reports <span className="text-base font-semibold text-muted-foreground">(demo)</span>
+            Latest reports
           </h2>
           <Link href="/reports" className="flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-primary">
             See all <ArrowRight aria-hidden className="size-4" />

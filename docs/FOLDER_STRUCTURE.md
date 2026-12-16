@@ -16,9 +16,9 @@ Only what exists today.
         home/                   photos.ts (photo grid and credits), components/photo-mosaic
         reports/
           types.ts              shape of a report
-          queries.ts            the only data access
+          queries.ts            the only data access (Supabase)
+          mappers.ts            database rows -> UI shapes
           filters.ts            URL filters and pagination (+ filters.test.ts)
-          demo-data.ts          invented data, delete in Phase 3
           components/           report-card, report-timeline, share-card,
                                 category-icon (colours and icons per category),
                                 category-chips, report-filters
@@ -28,9 +28,10 @@ Only what exists today.
           components/status-badge.tsx
       components/
         ui/button.tsx           from shadcn
-        layout/                 header, nav, footer, demo banner
+        layout/                 header, nav, footer, test data banner
         feedback/               empty state, coming soon
       lib/
+        supabase/public.ts      client for publicly readable data
         site.ts                 name, navigation links, disclaimer
         format-date.ts  utils.ts
 
@@ -42,7 +43,7 @@ Only what exists today.
 | Change navigation | `src/lib/site.ts` |
 | Change report cards | `src/features/reports/components/report-card.tsx` |
 | Change filtering or page size | `src/features/reports/filters.ts` |
-| Add a demo category | `src/features/reports/demo-data.ts` |
+| Add a category | a row in the `categories` table, plus its icon below |
 | Rename a status | `src/features/status/rules.ts` |
 | Change status colours | `src/features/status/components/status-badge.tsx` |
 | Change brand colours, fonts or radius | `src/app/globals.css` (`--primary`, `--cta`, `--ink`) |
@@ -53,11 +54,11 @@ Only what exists today.
 ## Feature locations
 | Feature | State |
 |---|---|
-| Public list and detail | Built, on demo data |
-| Status display and timeline | Display only, on demo data |
+| Public list and detail | Built, reading from Supabase |
+| Status display and timeline | Display only |
 | Authentication, profiles, reporting form, image upload, map, confirmations, dashboards, analytics, administration | NOT IMPLEMENTED |
 
-No validation schemas or database tables exist yet.
+No validation schemas exist yet. Database tables are in `supabase/migrations/`.
 
 `(list)` is a route group so the loading skeleton wraps only the list. Wrapping
 the detail page too would send status 200 before `notFound()` could send 404.

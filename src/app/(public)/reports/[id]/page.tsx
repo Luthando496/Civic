@@ -65,7 +65,7 @@ export default async function ReportPage({ params }: PageProps<"/reports/[id]">)
               <div
                 className="grid h-56 gap-2 sm:h-72 sm:grid-cols-[2fr_1fr]"
                 role="img"
-                aria-label={`${report.photoCount} demo photo placeholders`}
+                aria-label={`${report.photoCount} photo placeholders`}
               >
                 <div className="grid place-items-center rounded-2xl bg-sky-100 text-sky-600">
                   <ImageIcon aria-hidden className="size-10" />
@@ -111,7 +111,7 @@ export default async function ReportPage({ params }: PageProps<"/reports/[id]">)
               I see this too
             </Button>
             <p className="text-xs text-muted-foreground">
-              Confirming needs an account, which arrives in Phase 3. One
+              Confirming needs an account, which is not available yet. One
               confirmation per resident. Confirmations are community evidence,
               not official verification.
             </p>

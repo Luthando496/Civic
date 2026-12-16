@@ -7,16 +7,15 @@ const eslintConfig = defineConfig([
   ...nextTs,
   {
     // Architecture boundary: pages read data through queries.ts only.
-    files: ["src/**/*.{ts,tsx}"],
-    ignores: ["src/features/reports/queries.ts"],
+    files: ["src/app/**/*.{ts,tsx}", "src/**/components/**/*.{ts,tsx}"],
     rules: {
       "no-restricted-imports": [
         "error",
         {
           patterns: [
             {
-              group: ["**/demo-data"],
-              message: "Read data through features/reports/queries instead.",
+              group: ["@/lib/supabase/*"],
+              message: "Read data through a feature's queries.ts instead.",
             },
           ],
         },

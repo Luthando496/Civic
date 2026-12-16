@@ -24,11 +24,10 @@ Keep this file short, and update "Current state" when a phase changes.
 
 ## Current state (2026-12-16)
 
-- Phase 2 (design, public pages on demo data) done.
-- Phase 3: database applied, seeded and security-checked. Pages still read
-  `features/reports/demo-data.ts`.
-- Next, after approval: (1) pages read from Supabase, remove demo data and
-  banner; (2) auth pages, `src/proxy.ts`, protect `/dashboard` and
+- Phase 2 (design, public pages) done.
+- Phase 3 step 1 done: home, list and detail read from Supabase. The data is
+  invented seed data, so `test-data-banner.tsx` stays until it is replaced.
+- Next, after approval: auth pages, `src/proxy.ts`, protect `/dashboard` and
   `/report/new`.
 - Later: report form and photos (4), map (5), dashboards and admin (7, 8).
 

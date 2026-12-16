@@ -1,6 +1,5 @@
-/** Pure functions: turn URL query parameters into safe filters and apply them. */
+/** Pure functions: turn URL query parameters into safe filters. */
 import { isReportStatus, type ReportStatus } from "@/features/status/rules";
-import type { Report } from "./types";
 
 export const PAGE_SIZE = 6;
 
@@ -30,23 +29,21 @@ export function parseReportFilters(params: SearchParams): ReportFilters {
   };
 }
 
-export function matchesFilters(report: Report, filters: ReportFilters): boolean {
-  const text = `${report.title} ${report.suburb ?? ""}`.toLowerCase();
-  return (
-    (!filters.q || text.includes(filters.q.toLowerCase())) &&
-    (!filters.category || report.category.slug === filters.category) &&
-    (!filters.status || report.status === filters.status)
-  );
+/**
+ * Search title or suburb. The text is typed by a visitor and goes into a
+ * PostgREST filter string, so it is escaped twice: LIKE wildcards first, then
+ * the quoting that stops commas and brackets from adding extra conditions.
+ */
+export function searchFilter(q: string): string {
+  // PostgREST reads "*" as a wildcard and offers no escape, so drop it.
+  const like = q.replace(/\*/g, "").replace(/[\\%_]/g, "\\$&");
+  const quoted = '"%' + like.replace(/[\\"]/g, "\\$&") + '%"';
+  return "title.ilike." + quoted + ",suburb.ilike." + quoted;
 }
 
-export function paginate<T>(items: T[], page: number, pageSize = PAGE_SIZE) {
-  const pageCount = Math.max(1, Math.ceil(items.length / pageSize));
+/** Clamp the requested page to what exists and say which row it starts at. */
+export function pageWindow(total: number, page: number, pageSize = PAGE_SIZE) {
+  const pageCount = Math.max(1, Math.ceil(total / pageSize));
   const current = Math.min(page, pageCount);
-  const start = (current - 1) * pageSize;
-  return {
-    items: items.slice(start, start + pageSize),
-    page: current,
-    pageCount,
-    total: items.length,
-  };
+  return { page: current, pageCount, from: (current - 1) * pageSize };
 }

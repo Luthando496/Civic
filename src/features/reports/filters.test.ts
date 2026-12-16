@@ -1,20 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchesFilters, paginate, parseReportFilters } from "./filters";
-import { listReports } from "./queries";
-import type { Report } from "./types";
-
-const report: Report = {
-  id: "1",
-  code: "T-1",
-  title: "Burst pipe",
-  description: "",
-  category: { slug: "water-sanitation", name: "Water and Sanitation" },
-  suburb: "Example Park",
-  status: "submitted",
-  confirmationCount: 0,
-  photoCount: 0,
-  createdAt: "2026-12-01T00:00:00Z",
-};
+import { pageWindow, parseReportFilters, searchFilter } from "./filters";
 
 describe("parseReportFilters", () => {
   it("uses safe defaults for missing or invalid values", () => {
@@ -33,33 +18,28 @@ describe("parseReportFilters", () => {
   });
 });
 
-describe("matchesFilters", () => {
-  it("searches title and suburb without caring about case", () => {
-    expect(matchesFilters(report, parseReportFilters({ q: "PIPE" }))).toBe(true);
-    expect(matchesFilters(report, parseReportFilters({ q: "example" }))).toBe(true);
-    expect(matchesFilters(report, parseReportFilters({ q: "pothole" }))).toBe(false);
+describe("searchFilter", () => {
+  it("searches both title and suburb", () => {
+    expect(searchFilter("pipe")).toBe('title.ilike."%pipe%",suburb.ilike."%pipe%"');
   });
 
-  it("requires every chosen filter to match", () => {
-    const filters = parseReportFilters({ category: "water-sanitation", status: "resolved" });
-    expect(matchesFilters(report, filters)).toBe(false);
+  it("keeps commas, brackets and quotes inside the quoted value", () => {
+    expect(searchFilter('a",id.gt.0)')).toBe(
+      'title.ilike."%a\\",id.gt.0)%",suburb.ilike."%a\\",id.gt.0)%"',
+    );
+  });
+
+  it("treats wildcard characters as ordinary text", () => {
+    expect(searchFilter("50%*")).toBe('title.ilike."%50\\\\%%",suburb.ilike."%50\\\\%%"');
   });
 });
 
-describe("paginate", () => {
+describe("pageWindow", () => {
   it("clamps a page number that is too high to the last page", () => {
-    expect(paginate([1, 2, 3], 9, 2)).toEqual({
-      items: [3],
-      page: 2,
-      pageCount: 2,
-      total: 3,
-    });
+    expect(pageWindow(3, 9, 2)).toEqual({ page: 2, pageCount: 2, from: 2 });
   });
-});
 
-describe("listReports", () => {
-  it("never lists rejected reports, even when asked for them", async () => {
-    const result = await listReports(parseReportFilters({ status: "rejected" }));
-    expect(result.total).toBe(0);
+  it("starts on page 1 when there is nothing to show", () => {
+    expect(pageWindow(0, 4)).toEqual({ page: 1, pageCount: 1, from: 0 });
   });
 });

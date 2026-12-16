@@ -11,7 +11,7 @@ export function ComingSoon({ title, phase }: { title: string; phase: number }) {
         <p>This page is built in Phase {phase} of the project.</p>
         <p className="mt-2">
           <Link href="/reports" className="font-medium text-primary underline underline-offset-4">
-            Browse the demo reports meanwhile
+            Browse the reports meanwhile
           </Link>
         </p>
       </EmptyState>
