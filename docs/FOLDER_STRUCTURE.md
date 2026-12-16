@@ -13,6 +13,7 @@ Only what exists today.
         (auth)/login                           placeholder
         (resident)/report/new, dashboard       placeholders, NOT protected yet
       features/
+        home/                   photos.ts (photo grid and credits), components/photo-mosaic
         reports/
           types.ts              shape of a report
           queries.ts            the only data access
@@ -37,6 +38,7 @@ Only what exists today.
 | I want to... | File |
 |---|---|
 | Change the homepage | `src/app/(public)/page.tsx` |
+| Change the homepage photos | `src/features/home/photos.ts`, `public/images/home/` |
 | Change navigation | `src/lib/site.ts` |
 | Change report cards | `src/features/reports/components/report-card.tsx` |
 | Change filtering or page size | `src/features/reports/filters.ts` |
