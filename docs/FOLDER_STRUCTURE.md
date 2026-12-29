@@ -72,6 +72,7 @@ Only what exists today.
 | Staff area (`features/staff/`, `features/flags/`) | Built |
 | Analytics (`features/staff/analytics.ts`, `/staff/analytics`) | Built, staff only |
 | Security headers (`lib/security/csp.ts`, `proxy.ts`) | Built |
+| Deployment: `robots.ts`, `sitemap.ts`, `api/health`, `docs/DEPLOYMENT.md` | Built |
 
 Browser tests are in `e2e/`. Database tables are in `supabase/migrations/`.
 

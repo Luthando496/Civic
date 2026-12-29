@@ -52,7 +52,11 @@ Keep this file short, and update "Current state" when a phase changes.
   (`lib/security/`, `proxy.ts`), HttpOnly cookies, faster report pages, FK indexes,
   flag daily limit, extra tests (`e2e/security.spec.ts`, `e2e/reports.spec.ts`,
   `db:verify` covers staff functions). Accepted advisor findings: `docs/DATABASE.md`.
-- Next, after approval: Phase 10 (deployment preparation and documentation).
+- Phase 10 done (preparation only; nothing is deployed): `docs/DEPLOYMENT.md`,
+  `.env.example`, `SHOW_TEST_DATA_BANNER`, robots/sitemap/health, CI audit step,
+  updated privacy draft. Launch steps are the user's (see the checklist there).
+- All ten phases are complete. Next work is launch: the user's decisions on
+  region, operator, moderators and domain.
 
 ## Commands
 
@@ -69,4 +73,4 @@ Keep this file short, and update "Current state" when a phase changes.
 ## Docs to read only when needed
 
 `docs/DATABASE.md`, `docs/ARCHITECTURE.md`, `docs/FOLDER_STRUCTURE.md`,
-`docs/DEVELOPMENT_GUIDE.md`, `docs/PRODUCT_BRIEF.md`.
+`docs/DEVELOPMENT_GUIDE.md`, `docs/DEPLOYMENT.md`, `docs/PRODUCT_BRIEF.md`.

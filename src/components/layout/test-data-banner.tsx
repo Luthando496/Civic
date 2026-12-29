@@ -1,5 +1,11 @@
-/** Remove once the database holds real reports instead of seed data. */
+/**
+ * Warns that the reports shown are invented. It is shown unless the server
+ * variable SHOW_TEST_DATA_BANNER is set to "false", so launching with real
+ * data is a settings change, not a code change. Forgetting the variable keeps
+ * the warning visible, which is the safe mistake.
+ */
 export function TestDataBanner() {
+  if (process.env.SHOW_TEST_DATA_BANNER === "false") return null;
   return (
     <p
       role="note"

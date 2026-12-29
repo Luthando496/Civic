@@ -97,3 +97,15 @@ export const getReport = cache(async (id: string): Promise<ReportDetail | null> 
     timeline: (updates.data ?? []).map(toTimelineEntry),
   };
 });
+
+/** Every public report's id and date, for the sitemap. Newest first, capped. */
+export async function listSitemapReports(limit = 5000): Promise<{ id: string; createdAt: string | undefined }[]> {
+  await connection();
+  const { data, error } = await createPublicClient()
+    .from("public_reports")
+    .select("id, created_at")
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  if (error) throw new Error(`Could not load the sitemap: ${error.message}`);
+  return (data ?? []).flatMap((r) => (r.id ? [{ id: r.id, createdAt: r.created_at ?? undefined }] : []));
+}

@@ -64,8 +64,8 @@ publishable key in `.env.local`, then:
     npm install
     npm run dev
 
-Open http://localhost:3000. A hosted deployment needs the same two
-`NEXT_PUBLIC_SUPABASE_*` variables.
+Open http://localhost:3000. Putting it online is covered step by step in
+`docs/DEPLOYMENT.md`; `.env.example` lists every variable.
 
 The styling needs Chrome or Edge 111+, Safari 16.4+ or Firefox 128+.
 
@@ -130,3 +130,4 @@ and other protective headers, and the login cookies are HttpOnly.
 - [Folder structure](docs/FOLDER_STRUCTURE.md)
 - [Database](docs/DATABASE.md)
 - [Development guide](docs/DEVELOPMENT_GUIDE.md)
+- [Deployment guide](docs/DEPLOYMENT.md)

@@ -23,9 +23,8 @@ Create `src/features/<name>/` with only the files it needs:
 ## Checks
 `npm run check` (lint, types, unit tests), `npm run test:e2e` (browser tests; they create and delete their own test users), and `npm run db:verify -- --confirm-dev` (the database refuses what it should). Run `npm audit --omit=dev` and `supabase db advisors --remote` before a release.
 
-## Not set up yet
-Playwright end-to-end tests arrive with the first real user journey (Phase 3).
-Database tests arrive with the database.
+## Deploying
+See `docs/DEPLOYMENT.md`. Set `SHOW_TEST_DATA_BANNER=false` only when the database holds real reports.
 
 ## Browser support
 Tailwind CSS 4 needs Chrome or Edge 111+, Safari 16.4+ or Firefox 128+. Older

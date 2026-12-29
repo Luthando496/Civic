@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { TestDataBanner } from "@/components/layout/test-data-banner";
 import { AccountLink } from "@/features/auth/components/account-link";
 import { SITE } from "@/lib/site";
+import { siteUrl } from "@/lib/site-url";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
@@ -12,8 +13,10 @@ const body = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans" });
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl(),
   title: { default: SITE.name, template: `%s | ${SITE.name}` },
   description: SITE.description,
+  openGraph: { siteName: SITE.name, locale: "en_ZA", type: "website" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
