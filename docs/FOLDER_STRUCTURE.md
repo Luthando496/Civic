@@ -63,9 +63,10 @@ Only what exists today.
 | Feature | State |
 |---|---|
 | Accounts and profiles | Built |
+| Report form with map pin | Built |
 | Public list and detail | Built, reading from Supabase |
 | Status display and timeline | Display only |
-| Reporting form, image upload, map, confirmations, dashboards, analytics, administration | NOT IMPLEMENTED |
+| Image upload, the full map page, confirmations, dashboards, analytics, administration | NOT IMPLEMENTED |
 
 Browser tests are in `e2e/`. Database tables are in `supabase/migrations/`.
 

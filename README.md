@@ -41,7 +41,8 @@ The project is built in phases, and this is an early one.
 | Home page, report list, report detail | Built, reading from Supabase |
 | Database, security rules, seed data | Done |
 | Register, log in, password reset, profile | Built |
-| Report form and photo upload | Not built |
+| Report form (text and map pin) | Built |
+| Photo upload | Not built |
 | Map | Placeholder |
 | Resident, moderator and admin dashboards, analytics | Not built |
 

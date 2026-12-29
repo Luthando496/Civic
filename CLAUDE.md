@@ -22,14 +22,17 @@ Keep this file short, and update "Current state" when a phase changes.
 - Change the schema with a new migration; never edit an applied one.
 - Never print or commit values from `.env.local`.
 
-## Current state (2026-12-16)
+## Current state (2026-12-29)
 
 - Phase 2 (design, public pages) done.
 - Phase 3 done: public pages read from Supabase; register, log in, password
   reset and profile work; `/account`, `/dashboard`, `/report/new` need a login.
 - The data is invented seed data, so `test-data-banner.tsx` stays for now.
 - Not tested: the password reset email round trip.
-- Next, after approval: Phase 4, report form and photos.
+- Phase 4a done: `/report/new` saves a report (title, category, description,
+  suburb, map pin) through the `create_report` database function. Not yet
+  built: photos (4b) and an address search.
+- Next, after approval: Phase 4b, photo upload (private bucket, moderator review).
 - Later: map (5), dashboards and admin (7, 8).
 
 ## Commands

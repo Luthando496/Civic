@@ -35,6 +35,16 @@ shaped for the UI in `features/reports/mappers.ts`. `queries.ts` calls
   signed-in person.
 - The header reads the login cookie, so every page renders per request.
 
+## Submitting a report
+- `features/reports/components/report-form.tsx` posts to the `createReport`
+  Server Action (`features/reports/actions.ts`), which validates with
+  `schema.ts` and calls the `create_report` database function. The function
+  reads the reporter from the session, checks the category, the South Africa
+  bounding box and the daily limit, and writes the first timeline entry.
+- `location-picker.tsx` is a client-only MapLibre map using OpenFreeMap tiles.
+  MapLibre's worker file is copied to `public/maplibre/` after `npm install` by
+  `scripts/copy-maplibre-worker.mjs`; without it the map shows an error.
+
 ## Server and Client Components
 Everything is a Server Component except where the browser is needed:
 - `components/layout/main-nav.tsx` reads the current path.

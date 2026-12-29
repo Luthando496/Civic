@@ -15,8 +15,9 @@ export async function generateMetadata({ params }: PageProps<"/reports/[id]">) {
   return { title: report?.title ?? "Report not found" };
 }
 
-export default async function ReportPage({ params }: PageProps<"/reports/[id]">) {
+export default async function ReportPage({ params, searchParams }: PageProps<"/reports/[id]">) {
   const { id } = await params;
+  const justSubmitted = (await searchParams).submitted === "1";
   const report = await getReport(id);
   if (!report) notFound();
 
@@ -31,6 +32,13 @@ export default async function ReportPage({ params }: PageProps<"/reports/[id]">)
         <ArrowLeft aria-hidden className="size-4" />
         Back to reports
       </Link>
+
+      {justSubmitted && (
+        <p role="status" className="rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-900">
+          Thank you. Your report is now public on CivicPulse. CivicPulse is independent, so this report has
+          not been sent to a municipality. You can share the link below.
+        </p>
+      )}
 
       <div className="grid gap-5 lg:grid-cols-[1fr_22rem] lg:items-start">
         <div className="grid gap-5">
