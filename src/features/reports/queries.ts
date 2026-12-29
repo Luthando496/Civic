@@ -8,11 +8,9 @@
 import { cache } from "react";
 import { connection } from "next/server";
 import { createPublicClient } from "@/lib/supabase/public";
-import { PAGE_SIZE, pageWindow, searchFilter, type ReportFilters } from "./filters";
+import { isUuid, PAGE_SIZE, pageWindow, searchFilter, type ReportFilters } from "./filters";
 import { toReport, toTimelineEntry } from "./mappers";
 import type { Category, Report, ReportDetail } from "./types";
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function db() {
   await connection();
@@ -49,37 +47,41 @@ export async function getRecentReports(limit: number): Promise<Report[]> {
 export async function listReports(filters: ReportFilters) {
   const supabase = await db();
 
-  const matching = (options?: { count: "exact"; head: true }) => {
+  const matching = (options?: { count: "exact"; head?: boolean }) => {
     let query = supabase.from("public_reports").select("*", options);
     if (filters.q) query = query.or(searchFilter(filters.q));
     if (filters.category) query = query.eq("category_slug", filters.category);
     if (filters.status) query = query.eq("status", filters.status);
     return query;
   };
-
-  // Count first: asking for rows past the end is an error, so clamp the page.
-  const counted = await matching({ count: "exact", head: true });
-  check(counted.error);
-  const total = counted.count ?? 0;
-  const { page, pageCount, from } = pageWindow(total, filters.page);
-
-  let items: Report[] = [];
-  if (total > 0) {
-    const { data, error } = await matching()
+  const rowsFrom = (from: number) =>
+    matching({ count: "exact" })
       .order("created_at", { ascending: false })
       .order("id")
       .range(from, from + PAGE_SIZE - 1);
-    check(error);
-    items = (data ?? []).map(toReport);
-  }
 
-  return { items, page, pageCount, total };
+  // One trip to the database gives the rows and the total together. Only when
+  // someone asks for a page past the end (error PGRST103) do we need a second:
+  // count, clamp to the last page, and ask again.
+  let result = await rowsFrom((filters.page - 1) * PAGE_SIZE);
+  if (result.error?.code === "PGRST103") {
+    const counted = await matching({ count: "exact", head: true });
+    check(counted.error);
+    const total = counted.count ?? 0;
+    if (total === 0) return { items: [] as Report[], page: 1, pageCount: 1, total: 0 };
+    result = await rowsFrom(pageWindow(total, filters.page).from);
+  }
+  check(result.error);
+
+  const total = result.count ?? 0;
+  const { page, pageCount } = pageWindow(total, filters.page);
+  return { items: (result.data ?? []).map(toReport), page, pageCount, total };
 }
 
 /** Cached per request: the page and its metadata both ask for the report. */
 export const getReport = cache(async (id: string): Promise<ReportDetail | null> => {
   // The id comes from the URL; the database rejects anything that is not a uuid.
-  if (!UUID.test(id)) return null;
+  if (!isUuid(id)) return null;
 
   const supabase = await db();
   const [report, updates] = await Promise.all([

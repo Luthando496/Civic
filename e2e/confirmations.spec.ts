@@ -96,6 +96,13 @@ test("residents confirm a report, and three confirmations make it community conf
   await page.getByRole("button", { name: "I see this too" }).click();
   await expect(page.getByText("You confirmed this")).toBeVisible();
 
+  // The same person cannot confirm twice, even by sending the request by hand.
+  const again = await actingAs(emails.a);
+  const duplicate = await again.client.from("report_confirmations").insert({ report_id: reportId, user_id: again.id });
+  expect(duplicate.error?.code).toBe("23505");
+  const { count } = await admin.from("report_confirmations").select("*", { count: "exact", head: true }).eq("report_id", reportId);
+  expect(count).toBe(1);
+
   // Two more confirmations reach the threshold of three. The database promotes the report.
   for (const email of [emails.b, emails.c]) {
     const person = await actingAs(email);

@@ -98,7 +98,7 @@ test("residents and visitors cannot see the staff area", async ({ page }) => {
 
   await logIn(page, "resident", "/account");
   await expect(page.getByRole("link", { name: "Moderation" })).toHaveCount(0);
-  for (const path of ["/staff", "/staff/reports", "/staff/photos", "/staff/users", "/staff/audit"]) {
+  for (const path of ["/staff", "/staff/reports", "/staff/photos", "/staff/users", "/staff/audit", "/staff/analytics"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
   }
@@ -114,6 +114,23 @@ test("residents and visitors cannot see the staff area", async ({ page }) => {
   expect(promote.error).not.toBeNull();
   const overview = await resident.rpc("staff_overview");
   expect(overview.error?.message).toContain("Moderators only");
+  const analytics = await resident.rpc("staff_analytics");
+  expect(analytics.error?.message).toContain("Moderators only");
+  const anon = createClient(url, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, { auth: { persistSession: false } });
+  expect((await anon.rpc("staff_analytics")).error).not.toBeNull();
+});
+
+test("a moderator sees analytics built from the real reports", async ({ page }) => {
+  await logIn(page, "mod", "/staff/analytics");
+  await expect(page.getByRole("heading", { name: "Analytics", exact: true })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Column chart of reports submitted per week/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Reports by category" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Recurring problems" })).toBeVisible();
+
+  // The headline number matches the database.
+  const { count } = await admin.from("reports").select("*", { count: "exact", head: true }).eq("is_hidden", false);
+  const total = page.locator("dt", { hasText: "Reports (not hidden)" }).locator("xpath=preceding-sibling::dd");
+  await expect(total).toHaveText(String(count));
 });
 
 test("a moderator sees real counts but cannot open administrator pages", async ({ page }) => {

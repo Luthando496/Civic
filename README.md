@@ -47,7 +47,8 @@ The project is built in phases, and this is an early one.
 | Confirmations ("I see this too") and reopening a resolved report | Built |
 | Resident dashboard ("My reports") | Built |
 | Moderator and admin screens (queue, status, hide, photos, flags, roles, audit log) | Built |
-| Analytics charts | Not built |
+| Staff analytics (weekly reports, category, area, status, age, recurring problems) | Built |
+| Security review, strict content security policy, performance fixes | Done |
 
 ## Built with
 
@@ -119,6 +120,8 @@ launch, and add your site's address under Authentication, URL Configuration.
 The browser can call the database directly with the public key, so the database
 enforces the rules itself with grants and row-level security. The app's checks
 only give friendlier messages. Public pages never expose who wrote a report.
+Every page also sends a strict content security policy (a fresh nonce per request)
+and other protective headers, and the login cookies are HttpOnly.
 
 ## More
 

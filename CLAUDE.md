@@ -47,8 +47,12 @@ Keep this file short, and update "Current state" when a phase changes.
   audit log. Staff rules live in the database (migration `20261230100000`).
 - The first administrator is still made by SQL (`scripts/make-admin.sql`); the
   seed `admin@` and `mod@` accounts have roles.
-- Next, after approval: Phase 9 (analytics charts, security review, performance).
-- Later: map (5), dashboards and admin (7, 8).
+- Phase 9 done: staff analytics at `/staff/analytics` (`staff_analytics()` in
+  migration `20261231100000`), strict nonce CSP and security headers
+  (`lib/security/`, `proxy.ts`), HttpOnly cookies, faster report pages, FK indexes,
+  flag daily limit, extra tests (`e2e/security.spec.ts`, `e2e/reports.spec.ts`,
+  `db:verify` covers staff functions). Accepted advisor findings: `docs/DATABASE.md`.
+- Next, after approval: Phase 10 (deployment preparation and documentation).
 
 ## Commands
 

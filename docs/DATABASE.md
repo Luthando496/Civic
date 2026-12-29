@@ -52,6 +52,8 @@ null) and removes its confirmations.
 | Approve or reject a photo | no | no | `review_photo()` | same |
 | Hide or show a report | no | no | `set_report_hidden()`, reason required | same |
 | Staff overview numbers | no | no | `staff_overview()` | same |
+| Analytics numbers | no | no | `staff_analytics()` | same |
+| Flag reports | no | up to 10 a day | same | same |
 | Assign roles | no | no | no | `set_user_role()`, never on self |
 | Suspend or restore an account | no | no | no | `set_user_suspended()`, never on self |
 | Read roles and the audit log | no | own role only | own role only | all |
@@ -101,6 +103,23 @@ Register normally, then run `scripts/make-admin.sql` once with your email.
 
 ## Types
 `npm run db:types` regenerates `src/types/database.ts`. Never edit it by hand.
+
+## Security advisor findings we accepted
+`supabase db advisors --remote` reports these, and each is on purpose:
+- **Security definer views** (`public_reports`, `public_report_images`,
+  `public_report_updates`): they run with the owner's rights so visitors can read
+  only the safe columns of public rows without any access to the private tables.
+- **Signed-in users can run security definer functions**: these functions
+  (`create_report`, `change_report_status`, the staff functions) are the only way
+  to write. Each checks the caller's identity and role itself. Visitors cannot run them.
+- **Leaked password protection is off**: a Supabase dashboard setting, not a
+  migration. Turn it on if the plan allows (see the launch checklist).
+- **Unused indexes** on `reports` location and suburb: kept for the map and
+  search, which will use them as the data grows.
+
+Migration `20261231100000` fixed the rest: it indexed five foreign keys, merged the
+two `categories` read policies into one per role, and added a limit of 10 flags
+per person per day.
 
 ## Known limits
 - Public pins are exact. Users are warned not to pin their home.

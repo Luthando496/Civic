@@ -47,3 +47,10 @@ export function pageWindow(total: number, page: number, pageSize = PAGE_SIZE) {
   const current = Math.min(page, pageCount);
   return { page: current, pageCount, from: (current - 1) * pageSize };
 }
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Ids come from the URL. The database rejects a non-uuid with an error, so check first and show "not found" instead. */
+export function isUuid(value: string): boolean {
+  return UUID_PATTERN.test(value);
+}

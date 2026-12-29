@@ -20,6 +20,9 @@ Create `src/features/<name>/` with only the files it needs:
 - Treat URL parameters and form input as untrusted.
 - Tests sit beside the code as `*.test.ts`.
 
+## Checks
+`npm run check` (lint, types, unit tests), `npm run test:e2e` (browser tests; they create and delete their own test users), and `npm run db:verify -- --confirm-dev` (the database refuses what it should). Run `npm audit --omit=dev` and `supabase db advisors --remote` before a release.
+
 ## Not set up yet
 Playwright end-to-end tests arrive with the first real user journey (Phase 3).
 Database tests arrive with the database.

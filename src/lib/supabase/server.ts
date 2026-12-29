@@ -18,7 +18,8 @@ export async function createSessionClient() {
       setAll(cookiesToSet) {
         try {
           for (const { name, value, options } of cookiesToSet) {
-            cookieStore.set(name, value, options);
+            // httpOnly: scripts in the page cannot read the login. Only our server does.
+            cookieStore.set(name, value, { ...options, httpOnly: true, secure: process.env.NODE_ENV === "production" });
           }
         } catch {
           // Server Components may not set cookies. src/proxy.ts refreshes the

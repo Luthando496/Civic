@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pageWindow, parseReportFilters, searchFilter } from "./filters";
+import { isUuid, pageWindow, parseReportFilters, searchFilter } from "./filters";
 
 describe("parseReportFilters", () => {
   it("uses safe defaults for missing or invalid values", () => {
@@ -41,5 +41,14 @@ describe("pageWindow", () => {
 
   it("starts on page 1 when there is nothing to show", () => {
     expect(pageWindow(0, 4)).toEqual({ page: 1, pageCount: 1, from: 0 });
+  });
+});
+
+describe("isUuid", () => {
+  it("accepts a uuid and refuses anything else", () => {
+    expect(isUuid("2bbbfff0-8e43-4fed-b7c9-d53d776d81e9")).toBe(true);
+    expect(isUuid("not-a-uuid")).toBe(false);
+    expect(isUuid("1; drop table reports")).toBe(false);
+    expect(isUuid("")).toBe(false);
   });
 });

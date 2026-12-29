@@ -70,7 +70,8 @@ Only what exists today.
 | Status display, timeline, reopen (`features/status/`) | Built; moderators change status in Phase 8 |
 | Resident dashboard (`features/dashboard/`) | Built |
 | Staff area (`features/staff/`, `features/flags/`) | Built |
-| Analytics charts | NOT IMPLEMENTED |
+| Analytics (`features/staff/analytics.ts`, `/staff/analytics`) | Built, staff only |
+| Security headers (`lib/security/csp.ts`, `proxy.ts`) | Built |
 
 Browser tests are in `e2e/`. Database tables are in `supabase/migrations/`.
 

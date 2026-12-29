@@ -24,6 +24,7 @@ export default async function StaffLayout({ children }: LayoutProps<"/staff">) {
         <Link href="/staff/reports" className={linkClass}>Reports</Link>
         <Link href="/staff/photos" className={linkClass}>Photos</Link>
         <Link href="/staff/flags" className={linkClass}>Flags</Link>
+        <Link href="/staff/analytics" className={linkClass}>Analytics</Link>
         {role === "admin" && (
           <>
             <Link href="/staff/users" className={linkClass}>Users</Link>

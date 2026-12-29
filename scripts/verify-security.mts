@@ -83,5 +83,26 @@ check("moderator can read all reports", !allForMod.error && (allForMod.data?.len
 const modPromote = await moderator.rpc("set_user_role", { p_user_id: (await resident.auth.getUser()).data.user?.id, p_role: "moderator" });
 check("moderator cannot assign roles", !!modPromote.error, modPromote.error?.message);
 
+// Staff functions (Phase 8 and 9): refused to everyone but the right role ------
+const residentId = (await resident.auth.getUser()).data.user?.id;
+for (const [label, client] of [["visitor", visitor], ["resident", resident]] as const) {
+  const overview = await client.rpc("staff_overview");
+  check(`${label} cannot read the staff overview`, !!overview.error, overview.error?.message);
+  const analytics = await client.rpc("staff_analytics");
+  check(`${label} cannot read the staff analytics`, !!analytics.error, analytics.error?.message);
+}
+const photoReview = await resident.rpc("review_photo", { p_image_id: crypto.randomUUID(), p_state: "approved" });
+check("resident cannot approve photos", !!photoReview.error, photoReview.error?.message);
+const hide = await resident.rpc("set_report_hidden", { p_report_id: ownId, p_hidden: true, p_reason: "not allowed" });
+check("resident cannot hide reports", !!hide.error, hide.error?.message);
+const suspendByMod = await moderator.rpc("set_user_suspended", { p_user_id: residentId, p_suspended: true });
+check("moderator cannot suspend accounts", !!suspendByMod.error, suspendByMod.error?.message);
+const auditPeek = await moderator.from("audit_log").select("id");
+check("moderator cannot read the audit log", !!auditPeek.error || (auditPeek.data?.length ?? 0) === 0);
+const modAnalytics = await moderator.rpc("staff_analytics");
+check("moderator can read the staff analytics", !modAnalytics.error && typeof modAnalytics.data?.total === "number", modAnalytics.error?.message);
+const visitorCategories = await visitor.from("categories").select("id, is_active");
+check("visitor sees only active categories", !visitorCategories.error && (visitorCategories.data ?? []).every((c) => c.is_active));
+
 console.log(problems === 0 ? "\nAll checks passed." : `\n${problems} check(s) FAILED.`);
 if (problems > 0) fail("Security checks failed. Do not continue until this is understood.");

@@ -574,6 +574,7 @@ export type Database = {
         Args: { p_suspended: boolean; p_user_id: string }
         Returns: undefined
       }
+      staff_analytics: { Args: Record<PropertyKey, never>; Returns: Json }
       staff_overview: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {

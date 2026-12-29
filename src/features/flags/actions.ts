@@ -27,6 +27,7 @@ export async function flagReport(_: FormState, form: FormData): Promise<FormStat
     .insert({ report_id: parsed.data.reportId, flagged_by: viewer.id, reason: parsed.data.reason });
 
   if (error?.code === "23505") return { message: "You have already flagged this report. A moderator will look at it." };
+  if (error?.message.startsWith("Daily flag limit reached")) return { values, error: error.message };
   if (error) return { values, error: "We could not send your flag. Please try again." };
   return { message: "Thank you. A moderator will look at this report." };
 }

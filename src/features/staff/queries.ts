@@ -13,6 +13,7 @@ import type { TimelineEntry } from "@/features/reports/types";
 import { isReportStatus, type ReportStatus } from "@/features/status/rules";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createSessionClient } from "@/lib/supabase/server";
+import { parseAnalytics, type Analytics } from "./analytics";
 import { parseOverview, type Overview } from "./overview";
 import { getStaffRole, type StaffRole } from "./session";
 
@@ -44,6 +45,13 @@ export async function getOverview(): Promise<Overview> {
   const { data, error } = await supabase.rpc("staff_overview");
   check(error, "the overview");
   return parseOverview(data);
+}
+
+export async function getAnalytics(): Promise<Analytics> {
+  const supabase = await createSessionClient();
+  const { data, error } = await supabase.rpc("staff_analytics");
+  check(error, "the analytics");
+  return parseAnalytics(data);
 }
 
 export type StaffFilters = { q: string; status: ReportStatus | ""; category: string; page: number };

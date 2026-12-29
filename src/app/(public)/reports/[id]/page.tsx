@@ -8,6 +8,7 @@ import { FlagForm } from "@/features/flags/components/flag-form";
 import { ConfirmPanel } from "@/features/confirmations/components/confirm-panel";
 import { getViewerContext } from "@/features/confirmations/queries";
 import { getApprovedPhotos } from "@/features/photos/queries";
+import { isUuid } from "@/features/reports/filters";
 import { getReport } from "@/features/reports/queries";
 import { ReopenForm } from "@/features/status/components/reopen-form";
 import { StatusBadge } from "@/features/status/components/status-badge";
@@ -23,13 +24,16 @@ export async function generateMetadata({ params }: PageProps<"/reports/[id]">) {
 export default async function ReportPage({ params, searchParams }: PageProps<"/reports/[id]">) {
   const { id } = await params;
   const query = await searchParams;
-  const justSubmitted = query.submitted === "1";
+  const submittedFlag = query.submitted === "1";
   const pendingPhotos = Number(query.pending) || 0;
   const failedPhotos = Number(query.failed) || 0;
-  const report = await getReport(id);
-  if (!report) notFound();
+  if (!isUuid(id)) notFound();
 
-  const [photos, viewer] = await Promise.all([getApprovedPhotos(report.id), getViewerContext(report.id)]);
+  // Three independent lookups, run together: each round trip to the database costs time.
+  const [report, photos, viewer] = await Promise.all([getReport(id), getApprovedPhotos(id), getViewerContext(id)]);
+  if (!report) notFound();
+  // The "thank you" banners are for the reporter only, so a crafted link cannot make a page say it.
+  const justSubmitted = submittedFlag && viewer.isOwner;
 
   return (
     <div className="grid gap-5">

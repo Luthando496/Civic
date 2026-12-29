@@ -106,6 +106,36 @@ shaped for the UI in `features/reports/mappers.ts`. `queries.ts` calls
 - Status changes to "acknowledged" or "rejected" need a note saying where the
   information came from, so CivicPulse never speaks for a municipality.
 
+## Analytics
+- `/staff/analytics` (`features/staff/analytics.ts`, `components/weekly-chart.tsx`).
+  Every number comes from `staff_analytics()`, a staff-only database function that
+  counts the real reports (hidden ones excluded). Nothing is estimated or invented.
+- The charts are plain SVG and CSS in one colour, because each shows one measure.
+  Each has its numbers written out (labels, or a "View as a table" section).
+- "Recurring problems" means the same category reported at least twice in the
+  same suburb. It is a pattern in reports, not proof of a fault.
+
+## Security headers
+- `proxy.ts` creates a random nonce for every request and sends a content
+  security policy built by `lib/security/csp.ts`: scripts only from this site or
+  carrying the nonce, no framing, no plugins, and images, maps and API calls only
+  from this site, Supabase and the OpenFreeMap tile server. Because of the nonce,
+  all pages are rendered per request (they already were).
+- It also sends nosniff, a referrer policy, a permissions policy (location only
+  for this site), frame denial, and HSTS in production. `poweredByHeader` is off.
+- Login cookies are HttpOnly and Secure in production.
+- The "Thank you" banner after submitting shows only to the report's owner, so a
+  crafted link cannot make a visitor see it.
+- Browser tests (`e2e/security.spec.ts`) check the headers and that no page breaks the policy.
+
+## Performance notes
+- Pages run their independent database requests together, and the report list
+  uses one request instead of two. A request from this machine to the Supabase
+  project (Ireland) takes about 200 ms, so the number of round trips matters most.
+  For South African users, put Supabase and Vercel in Cape Town before launch (a
+  Supabase region cannot be changed later).
+- MapLibre (about 1.5 MB) loads only on pages with a map.
+
 ## Server and Client Components
 Everything is a Server Component except where the browser is needed:
 - `components/layout/main-nav.tsx` reads the current path.
