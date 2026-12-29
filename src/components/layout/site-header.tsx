@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Activity, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CTA_LINK, LOGIN_LINK, SITE } from "@/lib/site";
+import { CTA_LINK, SITE } from "@/lib/site";
 import { MainNav } from "./main-nav";
 
-export function SiteHeader() {
+export function SiteHeader({ account }: { account: React.ReactNode }) {
   return (
     <header className="sticky top-0 z-30 border-b bg-card/95 backdrop-blur">
       <p className="bg-ink px-4 py-1.5 text-center text-xs text-ink-foreground">
@@ -25,12 +25,7 @@ export function SiteHeader() {
         </div>
 
         <div className="ml-auto flex items-center gap-3 md:ml-0">
-          <Link
-            href={LOGIN_LINK.href}
-            className="text-sm font-medium text-muted-foreground hover:text-foreground"
-          >
-            {LOGIN_LINK.label}
-          </Link>
+          {account}
           <Button asChild variant="cta" className="h-10 gap-1.5 rounded-xl px-4">
             <Link href={CTA_LINK.href}>
               <Plus aria-hidden strokeWidth={3} />

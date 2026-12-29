@@ -111,7 +111,7 @@ export default async function ReportPage({ params }: PageProps<"/reports/[id]">)
               I see this too
             </Button>
             <p className="text-xs text-muted-foreground">
-              Confirming needs an account, which is not available yet. One
+              The confirm button is not working yet. One
               confirmation per resident. Confirmations are community evidence,
               not official verification.
             </p>

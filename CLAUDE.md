@@ -25,15 +25,16 @@ Keep this file short, and update "Current state" when a phase changes.
 ## Current state (2026-12-16)
 
 - Phase 2 (design, public pages) done.
-- Phase 3 step 1 done: home, list and detail read from Supabase. The data is
-  invented seed data, so `test-data-banner.tsx` stays until it is replaced.
-- Next, after approval: auth pages, `src/proxy.ts`, protect `/dashboard` and
-  `/report/new`.
-- Later: report form and photos (4), map (5), dashboards and admin (7, 8).
+- Phase 3 done: public pages read from Supabase; register, log in, password
+  reset and profile work; `/account`, `/dashboard`, `/report/new` need a login.
+- The data is invented seed data, so `test-data-banner.tsx` stays for now.
+- Not tested: the password reset email round trip.
+- Next, after approval: Phase 4, report form and photos.
+- Later: map (5), dashboards and admin (7, 8).
 
 ## Commands
 
-`npm run check`, `npm run build`, `npm run db:push | db:types | db:seed | db:verify`
+`npm run check`, `npm run build`, `npm run test:e2e`, `npm run db:push | db:types | db:seed | db:verify`
 (the last two need `-- --confirm-dev`).
 
 ## Gotchas

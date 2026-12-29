@@ -40,7 +40,7 @@ The project is built in phases, and this is an early one.
 |---|---|
 | Home page, report list, report detail | Built, reading from Supabase |
 | Database, security rules, seed data | Done |
-| Register, log in, password reset | Not built |
+| Register, log in, password reset, profile | Built |
 | Report form and photo upload | Not built |
 | Map | Placeholder |
 | Resident, moderator and admin dashboards, analytics | Not built |
@@ -83,6 +83,10 @@ Needed only if you use your own Supabase project.
 The seed creates test accounts and invented reports. Use it on a development
 project only. It stops if the project already has reports.
 
+Password reset and email confirmation need Supabase to send mail. Its built-in
+sender only reaches your project team, so set up your own SMTP service before
+launch, and add your site's address under Authentication, URL Configuration.
+
 ## Commands
 
 | Command | Does |
@@ -90,6 +94,7 @@ project only. It stops if the project already has reports.
 | `npm run dev` | Development server |
 | `npm run check` | Lint, type check and unit tests |
 | `npm run build` | Production build |
+| `npm run test:e2e` | Browser tests (needs Chrome and all of `.env.local`) |
 | `npm run db:push` | Apply migrations to the linked Supabase project |
 | `npm run db:types` | Regenerate database types |
 | `npm run db:seed -- --confirm-dev` | Demo accounts and reports |

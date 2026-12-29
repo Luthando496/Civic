@@ -10,9 +10,14 @@ Only what exists today.
         (public)/reports/(list)/page.tsx, loading.tsx   /reports
         (public)/reports/[id]/page.tsx         /reports/:id
         (public)/map|privacy|guidelines        map is a placeholder
-        (auth)/login                           placeholder
-        (resident)/report/new, dashboard       placeholders, NOT protected yet
+        (auth)/login, register, forgot-password, reset-password
+        (resident)/account                     profile and log out
+        (resident)/report/new, dashboard       placeholders, signed-in only
+        auth/confirm/route.ts                  where email links land
+      proxy.ts                  refreshes the login cookie
       features/
+        auth/                   actions, schema, session guard, forms
+        profile/                profile form, query and action
         home/                   photos.ts (photo grid and credits), components/photo-mosaic
         reports/
           types.ts              shape of a report
@@ -29,9 +34,10 @@ Only what exists today.
       components/
         ui/button.tsx           from shadcn
         layout/                 header, nav, footer, test data banner
+        forms/                  field, notice and card used by forms
         feedback/               empty state, coming soon
       lib/
-        supabase/public.ts      client for publicly readable data
+        supabase/               public.ts (visitors), server.ts (signed in), env.ts
         site.ts                 name, navigation links, disclaimer
         format-date.ts  utils.ts
 
@@ -40,6 +46,8 @@ Only what exists today.
 |---|---|
 | Change the homepage | `src/app/(public)/page.tsx` |
 | Change the homepage photos | `src/features/home/photos.ts`, `public/images/home/` |
+| Change account form rules | `src/features/auth/schema.ts` |
+| Protect a page | call `requireUser()` at the top of it |
 | Change navigation | `src/lib/site.ts` |
 | Change report cards | `src/features/reports/components/report-card.tsx` |
 | Change filtering or page size | `src/features/reports/filters.ts` |
@@ -54,11 +62,12 @@ Only what exists today.
 ## Feature locations
 | Feature | State |
 |---|---|
+| Accounts and profiles | Built |
 | Public list and detail | Built, reading from Supabase |
 | Status display and timeline | Display only |
-| Authentication, profiles, reporting form, image upload, map, confirmations, dashboards, analytics, administration | NOT IMPLEMENTED |
+| Reporting form, image upload, map, confirmations, dashboards, analytics, administration | NOT IMPLEMENTED |
 
-No validation schemas exist yet. Database tables are in `supabase/migrations/`.
+Browser tests are in `e2e/`. Database tables are in `supabase/migrations/`.
 
 `(list)` is a route group so the loading skeleton wraps only the list. Wrapping
 the detail page too would send status 200 before `notFound()` could send 404.

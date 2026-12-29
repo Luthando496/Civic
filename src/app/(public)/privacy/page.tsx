@@ -11,13 +11,14 @@ export default function PrivacyPage() {
         real people use CivicPulse.
       </p>
       <p>
-        This test version has no accounts and stores nothing you enter. Search
-        terms appear in the page address, so your browser history and the hosting
-        server may record them.
+        If you create an account, we store your email address, a protected form
+        of your password, your display name and, if you give it, your suburb. A
+        cookie keeps you logged in. Search terms appear in the page address, so
+        your browser history and the hosting server may record them.
       </p>
       <p>
-        The planned service will keep your email address private, will not show
-        who submitted a report publicly, and will publish photos only after a
+        Your email address is private and reports never show publicly who wrote
+        them. When photos are added, they will be published only after a
         moderator has reviewed them.
       </p>
     </div>

@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { TestDataBanner } from "@/components/layout/test-data-banner";
+import { AccountLink } from "@/features/auth/components/account-link";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import "./globals.css";
@@ -17,7 +18,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-ZA" className={cn("font-sans", body.variable, display.variable)}>
+    // Browser extensions add attributes to <html> before React loads. This
+    // silences that warning for this element only, not for anything inside it.
+    <html
+      lang="en-ZA"
+      className={cn("font-sans", body.variable, display.variable)}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
@@ -26,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <TestDataBanner />
-        <SiteHeader />
+        <SiteHeader account={<AccountLink />} />
         <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
           {children}
         </main>
