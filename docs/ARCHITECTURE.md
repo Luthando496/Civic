@@ -41,6 +41,12 @@ shaped for the UI in `features/reports/mappers.ts`. `queries.ts` calls
   `schema.ts` and calls the `create_report` database function. The function
   reads the reporter from the session, checks the category, the South Africa
   bounding box and the daily limit, and writes the first timeline entry.
+- Photos: `features/photos/`. The browser shrinks them (`compress.ts`); the server
+  re-encodes them with sharp (`process.ts`: real image check, metadata removed,
+  WebP) and stores them in the private `report-photos` bucket as "pending"
+  (`upload.ts`). Only the secret-key client (`lib/supabase/admin.ts`, server-only)
+  can write to the bucket or sign links. `queries.ts` signs links for approved
+  photos only, from the `public_report_images` view.
 - `location-picker.tsx` is a client-only MapLibre map using OpenFreeMap tiles.
   MapLibre's worker file is copied to `public/maplibre/` after `npm install` by
   `scripts/copy-maplibre-worker.mjs`; without it the map shows an error.

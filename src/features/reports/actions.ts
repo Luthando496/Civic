@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { field, invalid, type FormState } from "@/features/auth/form-state";
 import { requireUser } from "@/features/auth/session";
+import { savePhotos } from "@/features/photos/upload";
 import { createSessionClient } from "@/lib/supabase/server";
 import { createReportSchema } from "./schema";
 
@@ -43,5 +44,14 @@ export async function createReport(_: FormState, form: FormData): Promise<FormSt
     };
   }
 
-  redirect(`/reports/${id}?submitted=1`);
+  // The report exists now. Photos are optional extras: if one fails we keep the
+  // report and tell the person on the next page. `id` came back from the
+  // database for this signed-in user, never from the form.
+  const photos = form.getAll("photos").filter((item): item is File => item instanceof File && item.size > 0);
+  const { saved, failed } = photos.length > 0 ? await savePhotos(id, photos) : { saved: 0, failed: 0 };
+
+  const params = new URLSearchParams({ submitted: "1" });
+  if (saved > 0) params.set("pending", String(saved));
+  if (failed > 0) params.set("failed", String(failed));
+  redirect(`/reports/${id}?${params}`);
 }

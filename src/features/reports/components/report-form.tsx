@@ -5,6 +5,7 @@ import { Field } from "@/components/forms/field";
 import { FormNotice } from "@/components/forms/form-notice";
 import { Button } from "@/components/ui/button";
 import { EMPTY_STATE } from "@/features/auth/form-state";
+import { PhotoPicker } from "@/features/photos/components/photo-picker";
 import { createReport } from "../actions";
 import type { Category } from "../types";
 import { LocationPicker } from "./location-picker";
@@ -89,6 +90,8 @@ export function ReportForm({ categories, defaultSuburb }: { categories: Category
       />
 
       <LocationPicker errors={errors?.lat ?? errors?.lng} />
+
+      <PhotoPicker />
 
       <FormNotice error={state.error} message={state.message} />
       <Button type="submit" disabled={pending} className="h-11 rounded-xl">

@@ -1,10 +1,11 @@
-import { ArrowLeft, Calendar, ImageIcon, MapPin, User, Users } from "lucide-react";
+import { ArrowLeft, Calendar, MapPin, User, Users } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { CategoryIcon } from "@/features/reports/components/category-icon";
 import { ReportTimeline } from "@/features/reports/components/report-timeline";
 import { ShareCard } from "@/features/reports/components/share-card";
+import { getApprovedPhotos } from "@/features/photos/queries";
 import { getReport } from "@/features/reports/queries";
 import { StatusBadge } from "@/features/status/components/status-badge";
 import { formatDateTime } from "@/lib/format-date";
@@ -17,11 +18,14 @@ export async function generateMetadata({ params }: PageProps<"/reports/[id]">) {
 
 export default async function ReportPage({ params, searchParams }: PageProps<"/reports/[id]">) {
   const { id } = await params;
-  const justSubmitted = (await searchParams).submitted === "1";
+  const query = await searchParams;
+  const justSubmitted = query.submitted === "1";
+  const pendingPhotos = Number(query.pending) || 0;
+  const failedPhotos = Number(query.failed) || 0;
   const report = await getReport(id);
   if (!report) notFound();
 
-  const photoSlots = Math.min(report.photoCount, 3);
+  const photos = await getApprovedPhotos(report.id);
 
   return (
     <div className="grid gap-5">
@@ -37,6 +41,19 @@ export default async function ReportPage({ params, searchParams }: PageProps<"/r
         <p role="status" className="rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-900">
           Thank you. Your report is now public on CivicPulse. CivicPulse is independent, so this report has
           not been sent to a municipality. You can share the link below.
+        </p>
+      )}
+
+      {justSubmitted && pendingPhotos > 0 && (
+        <p role="status" className="rounded-2xl border bg-card p-4 text-sm">
+          {pendingPhotos === 1 ? "Your photo is" : `Your ${pendingPhotos} photos are`} waiting for a moderator
+          to check before being shown publicly.
+        </p>
+      )}
+      {justSubmitted && failedPhotos > 0 && (
+        <p role="status" className="rounded-2xl border border-destructive/40 bg-card p-4 text-sm text-destructive">
+          {failedPhotos === 1 ? "One photo" : `${failedPhotos} photos`} could not be saved. Your report was
+          saved without {failedPhotos === 1 ? "it" : "them"}.
         </p>
       )}
 
@@ -69,28 +86,24 @@ export default async function ReportPage({ params, searchParams }: PageProps<"/r
               </ul>
             </header>
 
-            {photoSlots > 0 && (
-              <div
-                className="grid h-56 gap-2 sm:h-72 sm:grid-cols-[2fr_1fr]"
-                role="img"
-                aria-label={`${report.photoCount} photo placeholders`}
-              >
-                <div className="grid place-items-center rounded-2xl bg-sky-100 text-sky-600">
-                  <ImageIcon aria-hidden className="size-10" />
-                </div>
-                {photoSlots > 1 && (
-                  <div className="grid gap-2">
-                    <div className="grid place-items-center rounded-2xl bg-sky-50 text-sky-500">
-                      <ImageIcon aria-hidden className="size-6" />
-                    </div>
-                    {photoSlots > 2 && (
-                      <div className="grid place-items-center rounded-2xl bg-ink text-sm font-semibold text-ink-foreground">
-                        +{report.photoCount - 2} photos
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
+            {photos.length > 0 && (
+              <ul className="grid gap-2 sm:grid-cols-3">
+                {photos.map((photo, index) => (
+                  <li key={photo.id}>
+                    <a href={photo.url} target="_blank" rel="noreferrer">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- short-lived signed link, already resized */}
+                      <img
+                        src={photo.thumbnailUrl}
+                        alt={`Photo ${index + 1} of ${photos.length} of this problem, added by the reporter`}
+                        width={photo.width ?? undefined}
+                        height={photo.height ?? undefined}
+                        loading="lazy"
+                        className="aspect-4/3 w-full rounded-2xl border object-cover"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             )}
 
             <p className="max-w-prose text-base leading-relaxed">{report.description}</p>

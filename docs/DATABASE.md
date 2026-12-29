@@ -26,7 +26,7 @@ nothing, so a mistake fails closed.
 | `user_roles` | Moderators and admins | Residents have no row. Separate from `profiles` so profile edits can never touch roles |
 | `categories` | Issue categories | A table, so a new category is one insert |
 | `reports` | A reported problem | `location` is PostGIS `geography(Point, 4326)` with a spatial index. `number` gives the short code `CP-1001` |
-| `report_images` | Photo records | Files live in Storage (Phase 4). Public only when `review_state = approved`. Max 3 per report |
+| `report_images` | Photo records | Files live in the private `report-photos` bucket. Public only when `review_state = approved`. Max 3 per report |
 | `report_confirmations` | "I see this too" | Primary key `(report_id, user_id)` blocks duplicates |
 | `report_updates` | Timeline | Append-only. Written only by functions |
 | `report_flags` | Content complaints | Staff read only |

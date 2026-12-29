@@ -29,10 +29,11 @@ Keep this file short, and update "Current state" when a phase changes.
   reset and profile work; `/account`, `/dashboard`, `/report/new` need a login.
 - The data is invented seed data, so `test-data-banner.tsx` stays for now.
 - Not tested: the password reset email round trip.
-- Phase 4a done: `/report/new` saves a report (title, category, description,
-  suburb, map pin) through the `create_report` database function. Not yet
-  built: photos (4b) and an address search.
-- Next, after approval: Phase 4b, photo upload (private bucket, moderator review).
+- Phase 4 done: `/report/new` saves a report (title, category, description,
+  suburb, map pin, up to 3 photos). Photos are re-encoded on the server, kept
+  in a private bucket and shown only once approved. No address search yet.
+- Moderators cannot approve photos until Phase 8; approve by SQL for now.
+- Next, after approval: Phase 5 (full map page).
 - Later: map (5), dashboards and admin (7, 8).
 
 ## Commands
