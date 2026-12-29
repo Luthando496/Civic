@@ -35,7 +35,10 @@ Keep this file short, and update "Current state" when a phase changes.
 - Moderators cannot approve photos until Phase 8; approve by SQL for now.
 - Phase 5 done: `/map` shows public reports as clustered pins, filtered by
   category and status (`features/map/`); shared MapLibre setup in `lib/map/`.
-- Next, after approval: Phase 6 (status changes and moderation rules).
+- Phase 6 done: "I see this too" confirmations (`features/confirmations/`),
+  the reporter can reopen a resolved report (`features/status/`), and each
+  status has a plain-language meaning. All rules were already in the database.
+- Next, after approval: Phase 7 (resident dashboard).
 - Later: map (5), dashboards and admin (7, 8).
 
 ## Commands

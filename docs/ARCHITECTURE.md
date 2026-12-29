@@ -63,6 +63,19 @@ shaped for the UI in `features/reports/mappers.ts`. `queries.ts` calls
 - The map is not keyboard-explorable, so the page links to the list view with
   the same filters.
 
+## Confirmations and status changes
+- "I see this too" posts to `features/confirmations/actions.ts`, which inserts or
+  deletes the person's own row in `report_confirmations` with their own login.
+  Database triggers refuse confirming your own report, count them, enforce the
+  daily limit, and move a report to "community confirmed" at the threshold.
+- `getViewerContext` (their login, so row level security applies) tells the page
+  whether the viewer owns the report or has confirmed it.
+- Reopening goes through `features/status/actions.ts` to `change_report_status`,
+  which checks who may do it and the time window. Moderator status changes use
+  the same function and arrive with the moderator screens in Phase 8.
+- `STATUS_MEANINGS` in `features/status/rules.ts` explains each status without
+  claiming any official response.
+
 ## Server and Client Components
 Everything is a Server Component except where the browser is needed:
 - `components/layout/main-nav.tsx` reads the current path.

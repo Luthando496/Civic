@@ -1,13 +1,16 @@
-import { ArrowLeft, Calendar, MapPin, User, Users } from "lucide-react";
+import { ArrowLeft, Calendar, MapPin, User } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Button } from "@/components/ui/button";
 import { CategoryIcon } from "@/features/reports/components/category-icon";
 import { ReportTimeline } from "@/features/reports/components/report-timeline";
 import { ShareCard } from "@/features/reports/components/share-card";
+import { ConfirmPanel } from "@/features/confirmations/components/confirm-panel";
+import { getViewerContext } from "@/features/confirmations/queries";
 import { getApprovedPhotos } from "@/features/photos/queries";
 import { getReport } from "@/features/reports/queries";
+import { ReopenForm } from "@/features/status/components/reopen-form";
 import { StatusBadge } from "@/features/status/components/status-badge";
+import { STATUS_LABELS, STATUS_MEANINGS } from "@/features/status/rules";
 import { formatDateTime } from "@/lib/format-date";
 
 export async function generateMetadata({ params }: PageProps<"/reports/[id]">) {
@@ -25,7 +28,7 @@ export default async function ReportPage({ params, searchParams }: PageProps<"/r
   const report = await getReport(id);
   if (!report) notFound();
 
-  const photos = await getApprovedPhotos(report.id);
+  const [photos, viewer] = await Promise.all([getApprovedPhotos(report.id), getViewerContext(report.id)]);
 
   return (
     <div className="grid gap-5">
@@ -70,6 +73,10 @@ export default async function ReportPage({ params, searchParams }: PageProps<"/r
                 <span className="text-muted-foreground">Report #{report.code}</span>
               </div>
               <h1 className="text-3xl font-extrabold sm:text-4xl">{report.title}</h1>
+              <p className="max-w-prose text-sm text-muted-foreground">
+                <strong className="text-foreground">{STATUS_LABELS[report.status]}:</strong>{" "}
+                {STATUS_MEANINGS[report.status]}
+              </p>
               <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
                 <li className="flex items-center gap-1.5">
                   <MapPin aria-hidden className="size-4" />
@@ -118,25 +125,13 @@ export default async function ReportPage({ params, searchParams }: PageProps<"/r
         </div>
 
         <aside className="grid gap-5 lg:sticky lg:top-24">
-          <section className="grid gap-3 rounded-3xl border bg-card p-5">
-            <p className="flex items-baseline gap-2">
-              <span className="font-display text-5xl font-extrabold text-primary">
-                {report.confirmationCount}
-              </span>
-              <span className="text-sm text-muted-foreground">
-                {report.confirmationCount === 1 ? "resident confirmed this" : "residents confirmed this"}
-              </span>
-            </p>
-            <Button disabled className="h-11 gap-2 rounded-xl">
-              <Users aria-hidden />
-              I see this too
-            </Button>
-            <p className="text-xs text-muted-foreground">
-              The confirm button is not working yet. One
-              confirmation per resident. Confirmations are community evidence,
-              not official verification.
-            </p>
-          </section>
+          <ConfirmPanel
+            reportId={report.id}
+            count={report.confirmationCount}
+            viewer={viewer}
+            canConfirm={report.status !== "rejected"}
+          />
+          {viewer.isOwner && report.status === "resolved" && <ReopenForm reportId={report.id} />}
 
           <ShareCard />
         </aside>

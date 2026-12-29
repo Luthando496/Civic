@@ -66,8 +66,9 @@ Only what exists today.
 | Report form with map pin and photos | Built |
 | Community map (`features/map/`) | Built |
 | Public list and detail | Built, reading from Supabase |
-| Status display and timeline | Display only |
-| Confirmations, dashboards, analytics, administration | NOT IMPLEMENTED |
+| Confirmations (`features/confirmations/`) | Built |
+| Status display, timeline, reopen (`features/status/`) | Built; moderators change status in Phase 8 |
+| Dashboards, analytics, administration | NOT IMPLEMENTED |
 
 Browser tests are in `e2e/`. Database tables are in `supabase/migrations/`.
 
