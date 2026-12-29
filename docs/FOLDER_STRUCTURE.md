@@ -27,7 +27,7 @@ Only what exists today.
           components/           report-card, report-timeline, share-card,
                                 category-icon (colours and icons per category),
                                 category-chips, report-filters
-        map/components/map-placeholder.tsx   stands in for the Phase 5 map
+        map/components/map-teaser.tsx   link card on the list page
         status/
           rules.ts              status values and labels
           components/status-badge.tsx
@@ -64,9 +64,10 @@ Only what exists today.
 |---|---|
 | Accounts and profiles | Built |
 | Report form with map pin and photos | Built |
+| Community map (`features/map/`) | Built |
 | Public list and detail | Built, reading from Supabase |
 | Status display and timeline | Display only |
-| The full map page, confirmations, dashboards, analytics, administration | NOT IMPLEMENTED |
+| Confirmations, dashboards, analytics, administration | NOT IMPLEMENTED |
 
 Browser tests are in `e2e/`. Database tables are in `supabase/migrations/`.
 

@@ -51,6 +51,18 @@ shaped for the UI in `features/reports/mappers.ts`. `queries.ts` calls
   MapLibre's worker file is copied to `public/maplibre/` after `npm install` by
   `scripts/copy-maplibre-worker.mjs`; without it the map shows an error.
 
+## Community map
+- `app/(public)/map/page.tsx` parses `?category=&status=` with the same
+  `parseReportFilters` as the list, and `features/map/queries.ts` reads the
+  `public_reports` view (newest 1000 with a position).
+- `features/map/pins.ts` holds the pure parts (status groups, colours, GeoJSON)
+  and is unit tested. `report-map.tsx` is the client-only MapLibre map: a
+  clustered GeoJSON source, click a circle to zoom, click a pin for a card.
+  The card is built with `textContent`, so a report title can never inject HTML.
+- `lib/map/maplibre.ts` is the setup shared with the report form's picker.
+- The map is not keyboard-explorable, so the page links to the list view with
+  the same filters.
+
 ## Server and Client Components
 Everything is a Server Component except where the browser is needed:
 - `components/layout/main-nav.tsx` reads the current path.

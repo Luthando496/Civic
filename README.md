@@ -43,13 +43,13 @@ The project is built in phases, and this is an early one.
 | Register, log in, password reset, profile | Built |
 | Report form (text and map pin) | Built |
 | Photo upload (moderator approval screen comes in Phase 8) | Built |
-| Map | Placeholder |
+| Map page (clustered pins, filters, popups) | Built |
 | Resident, moderator and admin dashboards, analytics | Not built |
 
 ## Built with
 
 Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Supabase (Postgres,
-PostGIS, Auth, Storage) and Vitest. MapLibre, Recharts and Playwright are
+PostGIS, Auth, Storage), MapLibre, Vitest and Playwright. Recharts is
 planned.
 
 ## Run it

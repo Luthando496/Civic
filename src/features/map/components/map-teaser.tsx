@@ -1,10 +1,11 @@
 import { Map } from "lucide-react";
+import Link from "next/link";
 
 /**
- * Stands in for the interactive MapLibre map built in Phase 5.
- * It is deliberately honest: no fake pins, because none of this is real.
+ * A decorative card that links to the real map, keeping the list's filters.
+ * The drawing is only a picture: no pins, because it is not the map itself.
  */
-export function MapPlaceholder() {
+export function MapTeaser({ href }: { href: string }) {
   return (
     <div className="relative grid h-full min-h-80 place-items-center overflow-hidden rounded-3xl border bg-[oklch(0.94_0.025_150)]">
       {/* Decorative street grid. */}
@@ -31,11 +32,16 @@ export function MapPlaceholder() {
         <span className="mx-auto mb-3 grid size-11 place-items-center rounded-2xl bg-accent text-accent-foreground">
           <Map aria-hidden className="size-5" />
         </span>
-        <h2 className="text-lg font-bold">Interactive map coming soon</h2>
+        <h2 className="text-lg font-bold">See these on the map</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Reports will appear here as pins you can zoom, filter and tap
-          (Phase 5). Use the list for now.
+          Zoom in, spot clusters and open any report from its pin.
         </p>
+        <Link
+          href={href}
+          className="mt-3 inline-flex h-10 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground"
+        >
+          Open the map
+        </Link>
       </div>
     </div>
   );

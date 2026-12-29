@@ -7,7 +7,7 @@ import { ReportCard } from "@/features/reports/components/report-card";
 import { ReportFiltersForm } from "@/features/reports/components/report-filters";
 import { parseReportFilters, type ReportFilters } from "@/features/reports/filters";
 import { getCategories, listReports } from "@/features/reports/queries";
-import { MapPlaceholder } from "@/features/map/components/map-placeholder";
+import { MapTeaser } from "@/features/map/components/map-teaser";
 
 export const metadata: Metadata = { title: "Reports" };
 
@@ -29,6 +29,12 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
     getCategories(),
     listReports(filters),
   ]);
+
+  // The map understands category and status, so carry them over.
+  const mapParams = new URLSearchParams();
+  if (filters.category) mapParams.set("category", filters.category);
+  if (filters.status) mapParams.set("status", filters.status);
+  const mapHref = mapParams.size ? `/map?${mapParams}` : "/map";
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,30rem)_1fr] lg:items-start">
@@ -82,7 +88,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
 
       {/* Hidden on small screens: the list is the main experience there. */}
       <div className="sticky top-24 hidden h-[calc(100dvh-8rem)] lg:block">
-        <MapPlaceholder />
+        <MapTeaser href={mapHref} />
       </div>
     </div>
   );

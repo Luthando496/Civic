@@ -13,10 +13,8 @@ import { LocateFixed } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Map as MapLibreMap, Marker } from "maplibre-gl";
 import { Button } from "@/components/ui/button";
+import { loadMapLibre, MAP_STYLE_URL, SOUTH_AFRICA_CENTRE, SOUTH_AFRICA_ZOOM } from "@/lib/map/maplibre";
 import { SA_BOUNDS } from "../schema";
-
-const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
-const SOUTH_AFRICA_CENTRE: [number, number] = [24.5, -29.0]; // [lng, lat]
 
 type Point = { lat: number; lng: number };
 
@@ -68,17 +66,15 @@ export function LocationPicker({
     let cancelled = false;
 
     async function start() {
-      const maplibre = await import("maplibre-gl");
+      const maplibre = await loadMapLibre();
       if (cancelled || !container.current) return;
-      // See scripts/copy-maplibre-worker.mjs for why the worker is served from /public.
-      maplibre.setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
       try {
         const map = new maplibre.Map({
           container: container.current,
-          style: STYLE_URL,
+          style: MAP_STYLE_URL,
           center: initial ? [initial.lng, initial.lat] : SOUTH_AFRICA_CENTRE,
-          zoom: initial ? 15 : 4.5,
+          zoom: initial ? 15 : SOUTH_AFRICA_ZOOM,
           attributionControl: { compact: true },
         });
         map.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");

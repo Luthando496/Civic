@@ -33,7 +33,9 @@ Keep this file short, and update "Current state" when a phase changes.
   suburb, map pin, up to 3 photos). Photos are re-encoded on the server, kept
   in a private bucket and shown only once approved. No address search yet.
 - Moderators cannot approve photos until Phase 8; approve by SQL for now.
-- Next, after approval: Phase 5 (full map page).
+- Phase 5 done: `/map` shows public reports as clustered pins, filtered by
+  category and status (`features/map/`); shared MapLibre setup in `lib/map/`.
+- Next, after approval: Phase 6 (status changes and moderation rules).
 - Later: map (5), dashboards and admin (7, 8).
 
 ## Commands
