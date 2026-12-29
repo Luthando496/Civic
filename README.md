@@ -45,7 +45,8 @@ The project is built in phases, and this is an early one.
 | Photo upload (moderator approval screen comes in Phase 8) | Built |
 | Map page (clustered pins, filters, popups) | Built |
 | Confirmations ("I see this too") and reopening a resolved report | Built |
-| Resident, moderator and admin dashboards, analytics | Not built |
+| Resident dashboard ("My reports") | Built |
+| Moderator and admin screens, analytics | Not built |
 
 ## Built with
 

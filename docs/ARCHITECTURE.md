@@ -76,6 +76,16 @@ shaped for the UI in `features/reports/mappers.ts`. `queries.ts` calls
 - `STATUS_MEANINGS` in `features/status/rules.ts` explains each status without
   claiming any official response.
 
+## Resident dashboard
+- `app/(resident)/dashboard/page.tsx` calls `requireUser`, then the queries in
+  `features/dashboard/queries.ts`, which use the person's own login so row level
+  security applies. Residents may read their own reports, photos (including
+  pending ones) and timeline; that is how the page can show private details.
+- Staff can read every report with their login, so each query also filters on
+  `reporter_id = their id`. A moderator's dashboard still shows only their own.
+- Counting is in `stats.ts` (pure, unit tested). The status filter and paging
+  live in the URL.
+
 ## Server and Client Components
 Everything is a Server Component except where the browser is needed:
 - `components/layout/main-nav.tsx` reads the current path.

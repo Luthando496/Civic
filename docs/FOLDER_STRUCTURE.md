@@ -12,7 +12,7 @@ Only what exists today.
         (public)/map|privacy|guidelines        map is a placeholder
         (auth)/login, register, forgot-password, reset-password
         (resident)/account                     profile and log out
-        (resident)/report/new, dashboard       placeholders, signed-in only
+        (resident)/report/new, dashboard       signed-in only
         auth/confirm/route.ts                  where email links land
       proxy.ts                  refreshes the login cookie
       features/
@@ -68,7 +68,8 @@ Only what exists today.
 | Public list and detail | Built, reading from Supabase |
 | Confirmations (`features/confirmations/`) | Built |
 | Status display, timeline, reopen (`features/status/`) | Built; moderators change status in Phase 8 |
-| Dashboards, analytics, administration | NOT IMPLEMENTED |
+| Resident dashboard (`features/dashboard/`) | Built |
+| Moderator and admin screens, analytics | NOT IMPLEMENTED |
 
 Browser tests are in `e2e/`. Database tables are in `supabase/migrations/`.
 

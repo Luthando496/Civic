@@ -38,7 +38,10 @@ Keep this file short, and update "Current state" when a phase changes.
 - Phase 6 done: "I see this too" confirmations (`features/confirmations/`),
   the reporter can reopen a resolved report (`features/status/`), and each
   status has a plain-language meaning. All rules were already in the database.
-- Next, after approval: Phase 7 (resident dashboard).
+- Phase 7 done: `/dashboard` ("My reports") shows a resident their own reports,
+  counts, photo review state, moderator notes and the reports they confirmed
+  (`features/dashboard/`).
+- Next, after approval: Phase 8 (moderator and admin screens; photo approval).
 - Later: map (5), dashboards and admin (7, 8).
 
 ## Commands
