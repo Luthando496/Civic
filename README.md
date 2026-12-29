@@ -42,11 +42,12 @@ The project is built in phases, and this is an early one.
 | Database, security rules, seed data | Done |
 | Register, log in, password reset, profile | Built |
 | Report form (text and map pin) | Built |
-| Photo upload (moderator approval screen comes in Phase 8) | Built |
+| Photo upload, with moderator approval | Built |
 | Map page (clustered pins, filters, popups) | Built |
 | Confirmations ("I see this too") and reopening a resolved report | Built |
 | Resident dashboard ("My reports") | Built |
-| Moderator and admin screens, analytics | Not built |
+| Moderator and admin screens (queue, status, hide, photos, flags, roles, audit log) | Built |
+| Analytics charts | Not built |
 
 ## Built with
 

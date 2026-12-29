@@ -86,6 +86,26 @@ shaped for the UI in `features/reports/mappers.ts`. `queries.ts` calls
 - Counting is in `stats.ts` (pure, unit tested). The status filter and paging
   live in the URL.
 
+## Moderator and administrator screens
+- Routes live under `app/(staff)/staff/`: overview, reports (queue and a
+  moderation page per report), photos, flags, and for administrators users and
+  the audit log. The code is in `features/staff/`.
+- Every page and action starts with `requireStaff()` (`features/staff/session.ts`).
+  A layout does not re-run between pages, so it never does the check. Residents
+  get the normal "not found" page, so the area does not announce itself.
+- That check only decides what to show. The real rules are database functions
+  (migration `20261230100000_staff_tools.sql`): `review_photo`,
+  `set_report_hidden`, `resolve_flag`, `set_user_suspended` and `staff_overview`,
+  plus the earlier `change_report_status` and `set_user_role`. Each checks the
+  caller's role itself and writes to `audit_log`, so a forged request from a
+  resident fails there. Browser tests call the functions directly to prove it.
+- Private photos are shown with short-lived signed links made by the
+  secret-key client, which re-checks the staff role first.
+- Residents flag reports from the public page (`features/flags/`); flags feed
+  the queue.
+- Status changes to "acknowledged" or "rejected" need a note saying where the
+  information came from, so CivicPulse never speaks for a municipality.
+
 ## Server and Client Components
 Everything is a Server Component except where the browser is needed:
 - `components/layout/main-nav.tsx` reads the current path.

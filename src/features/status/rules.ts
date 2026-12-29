@@ -50,3 +50,22 @@ export const STATUS_MEANINGS: Record<ReportStatus, string> = {
   rejected: "A moderator decided this report does not meet the guidelines.",
   reopened: "The reporter says the problem is back or was not fixed.",
 };
+
+/**
+ * The status changes a moderator may make. This mirrors `status_transition_allowed`
+ * in the database, which is the real rule; this copy only decides which choices
+ * the form offers. If the two ever disagree, the database refuses.
+ */
+export const STAFF_TRANSITIONS: Record<ReportStatus, readonly ReportStatus[]> = {
+  submitted: ["under_review", "rejected"],
+  under_review: ["acknowledged", "rejected"],
+  community_confirmed: ["acknowledged", "rejected"],
+  acknowledged: ["in_progress", "resolved"],
+  in_progress: ["resolved"],
+  resolved: ["reopened"],
+  reopened: ["under_review", "in_progress", "resolved"],
+  rejected: ["under_review"],
+};
+
+/** These need a note that says where the information came from. */
+export const NOTE_REQUIRED: readonly ReportStatus[] = ["acknowledged", "rejected"];

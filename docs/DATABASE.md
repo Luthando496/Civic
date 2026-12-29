@@ -48,10 +48,18 @@ null) and removes its confirmations.
 | Change status | no | reopen own resolved report, within 30 days | allowed transitions | same |
 | Flag a report | no | yes | yes | yes |
 | Read flags | no | no | yes | yes |
+| Resolve a flag | no | no | `resolve_flag()` | same |
+| Approve or reject a photo | no | no | `review_photo()` | same |
+| Hide or show a report | no | no | `set_report_hidden()`, reason required | same |
+| Staff overview numbers | no | no | `staff_overview()` | same |
 | Assign roles | no | no | no | `set_user_role()`, never on self |
+| Suspend or restore an account | no | no | no | `set_user_suspended()`, never on self |
+| Read roles and the audit log | no | own role only | own role only | all |
 
-Direct inserts, updates and deletes on `reports`, `report_updates` and
-`user_roles` are not granted to anyone. They change only through functions.
+Direct inserts, updates and deletes on `reports`, `report_updates`, `report_images`,
+`user_roles` and `audit_log` are not granted to anyone. They change only through
+functions, and every staff function writes an `audit_log` entry and re-checks the
+caller's role.
 
 ## Public views
 `public_reports`, `public_report_images`, `public_report_updates` list only safe

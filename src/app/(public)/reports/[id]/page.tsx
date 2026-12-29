@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CategoryIcon } from "@/features/reports/components/category-icon";
 import { ReportTimeline } from "@/features/reports/components/report-timeline";
 import { ShareCard } from "@/features/reports/components/share-card";
+import { FlagForm } from "@/features/flags/components/flag-form";
 import { ConfirmPanel } from "@/features/confirmations/components/confirm-panel";
 import { getViewerContext } from "@/features/confirmations/queries";
 import { getApprovedPhotos } from "@/features/photos/queries";
@@ -134,6 +135,7 @@ export default async function ReportPage({ params, searchParams }: PageProps<"/r
           {viewer.isOwner && report.status === "resolved" && <ReopenForm reportId={report.id} />}
 
           <ShareCard />
+          {viewer.signedIn && !viewer.isOwner && <FlagForm reportId={report.id} />}
         </aside>
       </div>
     </div>

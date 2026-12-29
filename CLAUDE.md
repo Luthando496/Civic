@@ -32,7 +32,7 @@ Keep this file short, and update "Current state" when a phase changes.
 - Phase 4 done: `/report/new` saves a report (title, category, description,
   suburb, map pin, up to 3 photos). Photos are re-encoded on the server, kept
   in a private bucket and shown only once approved. No address search yet.
-- Moderators cannot approve photos until Phase 8; approve by SQL for now.
+- Photo approval and moderation are in the staff area (Phase 8).
 - Phase 5 done: `/map` shows public reports as clustered pins, filtered by
   category and status (`features/map/`); shared MapLibre setup in `lib/map/`.
 - Phase 6 done: "I see this too" confirmations (`features/confirmations/`),
@@ -41,7 +41,13 @@ Keep this file short, and update "Current state" when a phase changes.
 - Phase 7 done: `/dashboard` ("My reports") shows a resident their own reports,
   counts, photo review state, moderator notes and the reports they confirmed
   (`features/dashboard/`).
-- Next, after approval: Phase 8 (moderator and admin screens; photo approval).
+- Phase 8 done: staff area at `/staff` (`features/staff/`, `features/flags/`):
+  overview counts, report queue, status changes with a required source note,
+  hide/unhide, photo approval, flags, and (admins) roles, suspension and an
+  audit log. Staff rules live in the database (migration `20261230100000`).
+- The first administrator is still made by SQL (`scripts/make-admin.sql`); the
+  seed `admin@` and `mod@` accounts have roles.
+- Next, after approval: Phase 9 (analytics charts, security review, performance).
 - Later: map (5), dashboards and admin (7, 8).
 
 ## Commands

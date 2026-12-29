@@ -69,7 +69,8 @@ Only what exists today.
 | Confirmations (`features/confirmations/`) | Built |
 | Status display, timeline, reopen (`features/status/`) | Built; moderators change status in Phase 8 |
 | Resident dashboard (`features/dashboard/`) | Built |
-| Moderator and admin screens, analytics | NOT IMPLEMENTED |
+| Staff area (`features/staff/`, `features/flags/`) | Built |
+| Analytics charts | NOT IMPLEMENTED |
 
 Browser tests are in `e2e/`. Database tables are in `supabase/migrations/`.
 

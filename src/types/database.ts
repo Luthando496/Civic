@@ -551,6 +551,18 @@ export type Database = {
         }
         Returns: string
       }
+      resolve_flag: { Args: { p_flag_id: string }; Returns: undefined }
+      review_photo: {
+        Args: {
+          p_image_id: string
+          p_state: Database["public"]["Enums"]["image_review_state"]
+        }
+        Returns: undefined
+      }
+      set_report_hidden: {
+        Args: { p_hidden: boolean; p_reason?: string; p_report_id: string }
+        Returns: undefined
+      }
       set_user_role: {
         Args: {
           p_role?: Database["public"]["Enums"]["staff_role"]
@@ -558,6 +570,11 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_user_suspended: {
+        Args: { p_suspended: boolean; p_user_id: string }
+        Returns: undefined
+      }
+      staff_overview: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
       actor_kind: "resident" | "moderator" | "admin" | "system"
